@@ -1,7 +1,7 @@
 #!/bin/bash
 # Installe l'APK sur le téléphone virtuel, parcourt l'appli et échoue si elle plante.
 P=com.koala.abri; O=/tmp/essai; mkdir -p $O
-photo() { sleep 3; adb exec-out screencap -p > $O/$1.png; }
+photo() { sleep 8; adb exec-out screencap -p > $O/$1.png; }
 adb install -r Koalabri.apk || exit 1
 adb shell pm grant $P android.permission.ACCESS_FINE_LOCATION
 adb shell pm grant $P android.permission.ACCESS_COARSE_LOCATION
