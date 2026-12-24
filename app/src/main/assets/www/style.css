@@ -1,6 +1,6 @@
-@font-face{font-family:Raleway;src:url(raleway_medium.ttf);font-weight:500}
-@font-face{font-family:Raleway;src:url(raleway_bold.ttf);font-weight:700}
-@font-face{font-family:Raleway;src:url(raleway_black.ttf);font-weight:900}
+@font-face{font-family:Raleway;src:url(raleway_medium.ttf);font-weight:500;font-display:swap}
+@font-face{font-family:Raleway;src:url(raleway_bold.ttf);font-weight:700;font-display:swap}
+@font-face{font-family:Raleway;src:url(raleway_black.ttf);font-weight:900;font-display:swap}
 :root{--n:#00071a;--c1:#0b1730;--c2:#132243;--li:#253661;--y:#ffd23f;--r:#ff5964;--b:#6fd3ff;--g:#4fe3c1;--m:#9aa8c7;--t:#eef2fb;--jaune:#ffd23f;--rouge:#ff5964;--bleu:#6fd3ff;--vert:#4fe3c1}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;background:var(--n)}
