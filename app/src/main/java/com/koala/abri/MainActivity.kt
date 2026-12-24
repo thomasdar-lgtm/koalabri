@@ -26,6 +26,7 @@ class MainActivity : ComponentActivity() {
     lateinit var web: WebView
     private lateinit var pont: Pont
     private var prete = false
+    @Volatile var margeHaut = 0f
     private var enAttente: String? = null
 
     private val choisir = registerForActivityResult(ActivityResultContracts.OpenDocument()) { it?.let(::recevoir) }
@@ -58,16 +59,16 @@ class MainActivity : ComponentActivity() {
             addJavascriptInterface(pont, "Pont")
         }
         val fond = FrameLayout(this).apply {
-            setBackgroundColor(Color.parseColor("#0B1730"))
+            setBackgroundColor(Color.parseColor("#06102B"))
             addView(web, ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
         }
-        val haut = android.view.View(this).apply { setBackgroundColor(Color.parseColor("#00071A")) }
-        fond.addView(haut, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0))
         ViewCompat.setOnApplyWindowInsetsListener(fond) { v, ins ->
             val b = ins.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout() or WindowInsetsCompat.Type.ime())
-            (web.layoutParams as FrameLayout.LayoutParams).setMargins(b.left, b.top, b.right, b.bottom)
+            (web.layoutParams as FrameLayout.LayoutParams).setMargins(b.left, 0, b.right, b.bottom)
             web.requestLayout()
-            haut.layoutParams = FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, b.top)
+            // Les illustrations passent sous la barre d'état ; l'interface décale ses textes d'autant
+            margeHaut = b.top / resources.displayMetrics.density
+            js("marge", margeHaut)
             WindowInsetsCompat.CONSUMED
         }
         setContentView(fond)

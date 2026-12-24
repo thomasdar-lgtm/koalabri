@@ -6,7 +6,7 @@ with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox','--allow-file-access-from-files']); g=b.new_page(viewport={'width':360,'height':780},device_scale_factor=2)
     err=[]; g.on('pageerror',lambda e:err.append(str(e))); g.on('console',lambda m:err.append(m.text) if m.type=='error' else None)
     g.goto(U); g.wait_for_timeout(300); shot=lambda n:g.screenshot(path=str(O/f'{n}.png'))
-    J=g.evaluate; tap=lambda s:g.click(s)
+    J=g.evaluate; J('marge(32)'); tap=lambda s:g.click(s)
     assert J("bilan().jours")==0; shot('01-vide')
     assert J("besoin(articles().find(a=>a.id==='m-eau'))")==240 and J("besoin(articles().find(a=>a.id==='s-eau'))")==24
     assert J("besoin(articles().find(a=>a.id==='m-cereal'))")==42
@@ -14,10 +14,11 @@ with sync_playwright() as p:
     assert J("bilan().jours")==15, J("bilan()")
     shot('02-abri')
     tap('nav [data-v=kit]'); shot('03-kit-sac'); tap('[data-a=zone][data-v=maison]'); shot('04-kit-maison')
-    tap('.tx[data-v=m-lait]'); tap('[data-a=lotp]'); g.fill('.lot .q','12,5'); g.fill('.lot .d','2027-06-01'); shot('05-article'); tap('[data-a=itemok]'); assert J("stock('m-lait')")==12.5
+    tap('.corps[data-v=m-lait]'); tap('[data-a=lotp]'); g.fill('.lot .q','12,5'); g.fill('.lot .d','2027-06-01'); shot('05-article'); tap('[data-a=itemok]'); assert J("stock('m-lait')")==12.5
     tap('.cob[data-v=m-savon]'); assert J("stock('m-savon')")==8; tap('.cob[data-v=m-savon]'); assert J("stock('m-savon')")==0
     tap('[data-a=nouveau]'); g.fill('#nn','<b>Croquettes</b>'); tap('[data-a=nouvok]'); assert '<b>Croquettes</b>' in g.inner_text('#vue')
     tap('nav [data-v=crises]'); shot('06-situations')
+    J("va('crise','feu')"); tap('.etapes button'); assert J("$('.etapes .fait')!==null"); shot('06-etape'); J('retour()')
     for i in J("CRISES.map(c=>c.id)"):
         J(f"va('crise','{i}')"); assert J("$('#vue').scrollWidth<=360"),i
         if i in('blackout','guerre'): shot('07-'+i)

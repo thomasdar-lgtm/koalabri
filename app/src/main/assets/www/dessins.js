@@ -6,7 +6,7 @@ const D = (() => {
   const p=(d,f=F,s='none',w=2.5)=>`<path d="${d}" fill="${f}" stroke="${s}" stroke-width="${w}" stroke-linejoin="round"/>`;
   const r=(x,y,w,h,f=F,s='none',q=4,k=2.5)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${q}" fill="${f}" stroke="${s}" stroke-width="${k}"/>`;
   const c=(x,y,q,f=F,s='none',k=2.5)=>`<circle cx="${x}" cy="${y}" r="${q}" fill="${f}" stroke="${s}" stroke-width="${k}"/>`;
-  const t=(x,y,s,f=L,z=11,a='middle')=>`<text x="${x}" y="${y}" fill="${f}" font-size="${z}" font-weight="700" text-anchor="${a}">${s}</text>`;
+  const t=(x,y,s,f=L,z=11,a='middle')=>`<text x="${x}" y="${y}" fill="${f===M?'#B9C6E6':f===R?'#FF9BA2':f}" font-size="${z}" font-weight="700" text-anchor="${a}">${s}</text>`;
   const fl=(x1,y1,x2,y2,k=Y,w=3)=>{const a=Math.atan2(y2-y1,x2-x1),q=8,u=(b)=>`${(x2-q*Math.cos(a+b)).toFixed(1)} ${(y2-q*Math.sin(a+b)).toFixed(1)}`;return l(`M${x1} ${y1}L${x2} ${y2}M${u(.5)}L${x2} ${y2}L${u(-.5)}`,k,w)};
   const non=(x,y,q=11)=>c(x,y,q,N,R,3)+l(`M${x-q*.45} ${y-q*.45}L${x+q*.45} ${y+q*.45}M${x+q*.45} ${y-q*.45}L${x-q*.45} ${y+q*.45}`,R,3);
   const oui=(x,y,q=11)=>c(x,y,q,N,G,3)+l(`M${x-q*.45} ${y}l${q*.35} ${q*.4}l${q*.6} ${-q*.75}`,G,3);

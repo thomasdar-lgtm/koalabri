@@ -2,7 +2,7 @@ name: Build APK
 
 on:
   push:
-    branches: [main]
+    branches: [main, essai]
     paths-ignore: ['README.md', 'CLAUDE.md']
   workflow_dispatch:
 
@@ -47,7 +47,9 @@ jobs:
           disable-animations: true
           script: bash essai/telephone.sh
 
+      # La branche « essai » compile et teste sans publier
       - name: Publish release
+        if: github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ env.VERSION }}

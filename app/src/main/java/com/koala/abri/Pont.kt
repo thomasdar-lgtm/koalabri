@@ -38,6 +38,7 @@ class Pont(private val a: MainActivity) : SensorEventListener {
 
     @JavascriptInterface fun echeances(s: String) = Rappels.garder(a, s)
     @JavascriptInterface fun pret() = a.interfacePrete()
+    @JavascriptInterface fun marge(): Float = a.margeHaut
     @JavascriptInterface fun version(): String = BuildConfig.VERSION_NAME
 
     // ---------- Appels et partages : rien ne part sans une confirmation dans l'appli ouverte ----------
