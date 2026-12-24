@@ -120,7 +120,7 @@ const V = {
     const vieux = E.revue && Date.now() - E.revue > 182 * 864e5, rien = !Object.values(E.items).some((i) => i.lots.length);
     const baie = (n, x, d, z) => `<button data-a="versKit" data-v="${z}">${n}<b>${d}</b><span class="barre"><i style="width:${pct(x)}%"></i></span></button>`;
     return `<header class="accueil">${Z.refuge(Math.min(1, b.eau / E.jours), Math.min(1, b.nour / E.jours), b.mat)}
-      <div class="enseigne"><img src="logo.svg" alt=""><h1>Koalabri</h1><button class="rond" data-a="va" data-v="regl" aria-label="Réglages">${ic('regl')}</button></div>
+      <div class="enseigne"><img src="logo.webp" alt=""><h1>Koalabri</h1><button class="rond" data-a="va" data-v="regl" aria-label="Réglages">${ic('regl')}</button></div>
       <div class="jours"><b>${b.jours}</b><span>jour${b.jours > 1 ? 's' : ''} d'autonomie<small>Objectif : ${E.jours} jours pour ${E.foyer}</small></span></div></header>
     <div class="baies">${baie('Eau', b.eau / E.jours, jour(b.eau), 'maison')}${baie('Nourriture', b.nour / E.jours, jour(b.nour), 'maison')}${baie('Matériel', b.mat, pct(b.mat) + ' %', 'sac')}</div>
     ${maj ? `<div class="maj"><div>Version ${esc(maj)} disponible<span id="majp"></span></div><button data-a="installer">Installer</button></div>` : ''}
@@ -188,7 +188,7 @@ const V = {
     <h2>Partager le kit</h2><p style="margin-bottom:12px">Envoie ton kit et ton plan à l'autre téléphone. À l'arrivée, Koalabri fusionne : la modification la plus récente gagne. Le plan contient vos infos de santé si tu les as notées.</p>
     <div class="duo"><button class="btn" data-a="exporter">Envoyer</button><button class="btn sec" data-a="importer">Recevoir</button></div>
     <h2>Rappels</h2><button class="btn sec" data-a="notifs">Activer les rappels de péremption</button><p style="margin-top:10px">Un mois avant chaque date, puis une semaine avant. Et tout le kit deux fois par an.</p>
-    <h2>Appli</h2><button class="btn sec" data-a="verif">Chercher une mise à jour</button><p style="margin-top:14px">Koalabri ${P ? esc(P.version()) : 'aperçu'}. Les consignes des autorités passent toujours avant cette appli.</p>`,
+    <h2>Appli</h2><button class="btn sec" data-a="verif">Chercher une mise à jour</button><img class="affiche" src="logo.webp" alt=""><p style="margin-top:14px">Koalabri ${P ? esc(P.version()) : 'aperçu'}. Les consignes des autorités passent toujours avant cette appli.</p>`,
 };
 function ol(v, i, t, s, p = '') { return `<button class="lig" data-a="va" data-v="${v}" data-p="${p}"><span class="med">${Z.objet(i)}</span><span class="tx"><b>${t}</b>${s ? `<small>${s}</small>` : ''}</span>${ic('ch')}</button>`; }
 const plat = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
