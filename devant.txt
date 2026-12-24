@@ -1,0 +1,4 @@
+    topResumedActivity=ActivityRecord{b5b611e u0 com.koala.abri/.MainActivity t8}
+    topResumedActivity=ActivityRecord{b5b611e u0 com.koala.abri/.MainActivity t8}
+    topResumedActivity=ActivityRecord{b5b611e u0 com.koala.abri/.MainActivity t8}
+    topResumedActivity=ActivityRecord{b5b611e u0 com.koala.abri/.MainActivity t8}

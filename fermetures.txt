@@ -1,0 +1,43 @@
+12-24 15:57:14.702  2595  2595 I WebViewFactory: Loading com.android.webview version 113.0.5672.136 (code 567263606)
+12-24 15:57:14.705  2595  2595 D nativeloader: Configuring product-clns-7 for unbundled product apk /product/app/webview/webview.apk. target_sdk_version=34, uses_libraries=, library_path=/product/app/webview/lib/x86_64:/product/app/webview/webview.apk!/lib/x86_64:/product/lib64:/system/product/lib64
+12-24 15:57:14.745  2595  2624 I cr_VariationsUtils: Failed reading seed file "/data/user/0/com.koala.abri/app_webview/variations_seed_new"
+12-24 15:57:14.745  2595  2624 I cr_VariationsUtils: Failed reading seed file "/data/user/0/com.koala.abri/app_webview/variations_seed"
+12-24 15:57:14.767   532   564 I ActivityManager: Start proc 2626:com.android.webview:webview_service/u0a102 for service {com.android.webview/org.chromium.android_webview.services.VariationsSeedServer}
+12-24 15:57:14.796  2626  2626 I webview_service: Using CollectorTypeCC GC.
+12-24 15:57:14.796  2626  2626 W webview_service: Unexpected CPU variant for x86: x86_64.
+12-24 15:57:14.796  2626  2626 W webview_service: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-24 15:57:14.804   532   564 I ActivityManager: Start proc 2647:com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {com.koala.abri/org.chromium.content.app.SandboxedProcessService0:0}
+12-24 15:57:14.805  2626  2626 E webview_service: Not starting debugger since process cannot load the jdwp agent.
+12-24 15:57:14.855  2647  2647 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=1 isBundle=false processName=com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-24 15:57:14.862  2626  2626 D nativeloader: Configuring product-clns-6 for unbundled product apk /product/app/webview/webview.apk. target_sdk_version=34, uses_libraries=, library_path=/product/app/webview/lib/x86_64:/product/app/webview/webview.apk!/lib/x86_64:/product/lib64:/system/product/lib64
+12-24 15:57:14.906  2626  2626 V GraphicsEnvironment: ANGLE GameManagerService for com.android.webview: false
+12-24 15:57:14.906  2626  2626 V GraphicsEnvironment: com.android.webview is not listed in per-application setting
+12-24 15:57:14.912  2626  2626 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=1 isBundle=false processName=com.android.webview:webview_service
+12-24 15:57:14.953   532   564 I ActivityManager: Start proc 2685:com.android.webview:webview_apk/u0a102 for service {com.android.webview/org.chromium.android_webview.nonembedded.AwComponentUpdateService}
+12-24 15:57:15.005  2685  2685 I iew:webview_apk: Using CollectorTypeCC GC.
+12-24 15:57:15.005  2685  2685 W iew:webview_apk: Unexpected CPU variant for x86: x86_64.
+12-24 15:57:15.005  2685  2685 W iew:webview_apk: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-24 15:57:15.014  2685  2685 E iew:webview_apk: Not starting debugger since process cannot load the jdwp agent.
+12-24 15:57:15.111  2685  2685 D nativeloader: Configuring product-clns-6 for unbundled product apk /product/app/webview/webview.apk. target_sdk_version=34, uses_libraries=, library_path=/product/app/webview/lib/x86_64:/product/app/webview/webview.apk!/lib/x86_64:/product/lib64:/system/product/lib64
+12-24 15:57:15.119  2685  2685 V GraphicsEnvironment: ANGLE GameManagerService for com.android.webview: false
+12-24 15:57:15.119  2685  2685 V GraphicsEnvironment: com.android.webview is not listed in per-application setting
+12-24 15:57:15.120  2685  2685 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=1 isBundle=false processName=com.android.webview:webview_apk
+12-24 15:57:15.253  2595  2673 W chromium: [WARNING:display_webview.cc(32)] WebView overlays are enabled!
+12-24 15:57:25.707   532   622 D ActivityManager: freezing 2685 com.android.webview:webview_apk
+12-24 15:58:17.368   532  1924 I ActivityManager: Killing 2595:com.koala.abri/u0a141 (adj 0): stop com.koala.abri due to from pid 2823
+12-24 15:58:17.369   532  1924 I ActivityManager: Killing 2647:com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a141i0 (adj 0): isolated not needed
+12-24 15:58:17.369   532  1924 W ActivityTaskManager: Force removing ActivityRecord{b5b611e u0 com.koala.abri/.MainActivity t8 f}}: app died, no saved state
+12-24 15:58:17.796  2833  2833 I WebViewFactory: Loading com.android.webview version 113.0.5672.136 (code 567263606)
+12-24 15:58:17.805  2833  2833 D nativeloader: Configuring product-clns-7 for unbundled product apk /product/app/webview/webview.apk. target_sdk_version=34, uses_libraries=, library_path=/product/app/webview/lib/x86_64:/product/app/webview/webview.apk!/lib/x86_64:/product/lib64:/system/product/lib64
+12-24 15:58:17.830  2833  2861 I cr_VariationsUtils: Failed reading seed file "/data/user/0/com.koala.abri/app_webview/variations_seed_new"
+12-24 15:58:17.830  2833  2861 I cr_VariationsUtils: Failed reading seed file "/data/user/0/com.koala.abri/app_webview/variations_seed"
+12-24 15:58:17.886   532  1665 I ActivityManager: Start proc 2863:com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i1 for  {com.koala.abri/org.chromium.content.app.SandboxedProcessService0:0}
+12-24 15:58:17.894  2863  2863 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=1 isBundle=false processName=com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-24 15:58:18.267  2833  2897 W chromium: [WARNING:display_webview.cc(32)] WebView overlays are enabled!
+12-24 15:59:02.239   532   596 D ActivityManager: sync unfroze 2685 com.android.webview:webview_apk for 19
+12-24 15:59:12.291   532   622 D ActivityManager: freezing 2685 com.android.webview:webview_apk
+12-24 15:59:43.666   532   596 D ActivityManager: sync unfroze 2685 com.android.webview:webview_apk for 19
+12-24 15:59:53.743   532   622 D ActivityManager: freezing 2685 com.android.webview:webview_apk
+12-24 16:00:25.073   532   862 D ActivityManager: sync unfroze 2685 com.android.webview:webview_apk for 19
+12-24 16:00:35.110   532   622 D ActivityManager: freezing 2685 com.android.webview:webview_apk
+12-24 16:01:06.469   532   862 D ActivityManager: sync unfroze 2685 com.android.webview:webview_apk for 19
