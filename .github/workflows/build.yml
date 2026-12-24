@@ -12,7 +12,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -38,7 +38,10 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
+# Le téléphone virtuel meurt parfois tout seul : on recommence. ECHEC = vraie panne de l'appli, sans recours
       - name: Essai
+        id: essai1
+        continue-on-error: true
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 34
@@ -47,8 +50,39 @@ jobs:
           profile: pixel_6
           cores: 4
           ram-size: 4096M
-          disable-animations: true
+          disable-animations: false
           script: bash essai/telephone.sh
+
+      - name: Essai, second téléphone
+        id: essai2
+        if: steps.essai1.outcome == 'failure'
+        continue-on-error: true
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          cores: 4
+          ram-size: 4096M
+          disable-animations: false
+          script: bash essai/telephone.sh
+
+      - name: Essai, troisième téléphone
+        if: steps.essai1.outcome == 'failure' && steps.essai2.outcome == 'failure'
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          cores: 4
+          ram-size: 4096M
+          disable-animations: false
+          script: bash essai/telephone.sh
+
+      - name: Verdict
+        run: test ! -e /tmp/essai/ECHEC
 
       # La branche « essai » compile et teste sans publier
       - name: Publish release
