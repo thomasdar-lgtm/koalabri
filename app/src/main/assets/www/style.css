@@ -164,7 +164,7 @@ nav button.on span{background:var(--y);color:var(--n)}
 .ban h1{flex:1;font-size:32px}
 .ban .ret{position:absolute;left:16px;top:calc(12px + var(--haut))}
 .med{width:50px;height:50px;border-radius:15px;background:var(--c2);display:grid;place-items:center;flex:none}
-.med.abs .ob{filter:grayscale(1);opacity:.5}
+.med.abs .ob{opacity:.38}
 .lig{padding:10px 12px;min-height:70px}
 .lig .corps{display:flex;align-items:center;gap:12px;flex:1;min-width:0}
 .lig .cob{margin:-10px -12px -10px 0;padding:18px 14px}

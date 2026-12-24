@@ -54,7 +54,7 @@ const Z = (() => {
   /** La cave de l'accueil : bidons, étagères et outils apparaissent selon le stock réel (parts de 0 à 1). */
   function refuge(eau,nour,mat){
     const E0=eau*6, n=Math.round(nour*12), m=Math.round(mat*7), T=['#E0567A',O,'#7FB069',Y];
-    const vide=(h)=>`<g opacity=".3" style="filter:grayscale(1)">${h}</g>`;
+    const vide=(h)=>`<g opacity=".2">${h}</g>`;
     const outils=[[262,214,r(-3,-3,6,34,BF,3)+p('M-13-10H11Q17-9 18-2H-8Q-13-3-13-10Z',GR)],[290,214,l('M0-6V28',GR,5)+p('M-8-6a9 9 0 0 0 16 0l-3-9l-2 8h-6l-2-8Z',GR)],[320,216,c(0,8,13,O)+c(0,8,5,'#3A2230')+l('M10 16L16 30',O,5)],[262,282,r(-11,-26,22,26,R,4)+r(-3,-22,6,17,'#fff')+r(-8.500,-16.500,17,6,'#fff')],[289,282,r(-7,-24,14,22,Y,5)+r(-9,-4,18,4,BF,1)+r(-9,-28,18,5,BF,2)+l('M-6-28Q0-38 6-28',BF,2)],[320,282,r(-15,-20,30,20,'#2F6E6A',3)+c(-6,-10,6,N)+r(3,-16,9,5,Y,1)+l('M8-20L16-34',GR,2)]];
     const has=(i,h)=>i<m?h:vide(h);
     return `<svg class="refuge" viewBox="0 -96 360 408" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><defs><linearGradient id="ci" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050F33"/><stop offset=".6" stop-color="#143C86"/><stop offset="1" stop-color="#3B78B5"/></linearGradient><radialGradient id="lu" cx=".5" cy="0" r=".9"><stop offset="0" stop-color="#FFD98A" stop-opacity=".55"/><stop offset="1" stop-color="#FFD98A" stop-opacity="0"/></radialGradient></defs>

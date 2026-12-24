@@ -1,6 +1,7 @@
 #!/bin/bash
 # Installe l'APK sur le téléphone virtuel, parcourt l'appli et échoue si elle plante.
 P=com.koala.abri; O=/tmp/essai; mkdir -p $O
+adb() { timeout 40 "$(which -a adb | head -1)" "$@"; }
 photo() { sleep 8; adb exec-out screencap -p > $O/$1.png; }
 adb install -r Koalabri.apk || exit 1
 adb shell pm grant $P android.permission.ACCESS_FINE_LOCATION
@@ -18,12 +19,13 @@ A=$(adb shell pidof $P)
 for t in $(seq 1 25); do
   for x in 30 50 70 90 10; do adb shell input tap $((L * x / 100)) $Y; sleep 1; done
   B=$(adb shell pidof $P); D=$(adb shell dumpsys activity activities | grep -m1 topResumedActivity)
+  [ $((t % 8)) = 1 ] && echo "tour $t : $(adb shell dumpsys meminfo $P | grep -m1 'TOTAL PSS')" >> $O/memoire.txt
+  if [ -z "$B" ] && ! adb get-state > /dev/null; then echo 'téléphone virtuel éteint' >> $O/endurance.txt; exit 1; fi
   echo "tour $t : processus $B ${D##* u0 }" >> $O/endurance.txt
   if [ "$A" != "$B" ]; then adb shell am start -W -n $P/.MainActivity > /dev/null; sleep 5; A=$(adb shell pidof $P); fi
 done
 photo 8-endurance
 adb shell dumpsys activity exit-info $P > $O/sorties.txt
-adb shell dumpsys meminfo $P | grep -E "TOTAL" > $O/memoire.txt
 adb logcat -d > /tmp/log.txt
 grep -E "Killing .*koala|koala.*(died|gone)|Render process|webview" /tmp/log.txt | cut -c1-300 | tail -60 > $O/fermetures.txt
 grep -E "FATAL EXCEPTION|chromium.*(Uncaught|Error)|AndroidRuntime" /tmp/log.txt > $O/plantages.txt
