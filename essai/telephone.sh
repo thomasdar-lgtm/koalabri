@@ -3,6 +3,8 @@
 P=com.koala.abri; O=/tmp/essai; mkdir -p $O; rm -f $O/*.txt $O/*.png
 adb() { timeout 40 "$(which -a adb | head -1)" "$@"; }
 photo() { sleep 8; adb exec-out screencap -p > $O/$1.png; }
+adb shell settings put global hide_error_dialogs 1
+adb shell input keyevent HOME; sleep 30 # laisse le téléphone finir de démarrer
 adb install -r Koalabri.apk || exit 1
 adb shell pm grant $P android.permission.ACCESS_FINE_LOCATION
 adb shell pm grant $P android.permission.ACCESS_COARSE_LOCATION
