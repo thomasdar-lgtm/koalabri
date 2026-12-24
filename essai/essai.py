@@ -27,7 +27,8 @@ with sync_playwright() as p:
     g.fill('#ch','brulure'); assert 'Brûlure' in g.inner_text('#lt'); g.fill('#ch','')
     for i in J("TUTOS.map(c=>c.id)"):
         J(f"va('tuto','{i}')"); assert J("$('#vue').scrollWidth<=360"),i
-        if i in('rcp','garrot','pls','ballon','soleil'): shot('09-'+i)
+        if i in('ballon','soleil'): shot('09-'+i)
+        if J(f"GE.cles.includes('{i}')"): assert J(f"document.querySelectorAll('li.ill').length===TUTOS.find(t=>t.id==='{i}').e.length"),i; g.screenshot(path=str(O/f'09-{i}.png')); J("$('#vue').scrollTop=430"); shot('09b-'+i)
         J('retour()')
     tap('nav [data-v=outils]'); shot('10-outils')
     for v in('nums','plan','metro','bous','pos','minut','coupure','garrot','regl'):

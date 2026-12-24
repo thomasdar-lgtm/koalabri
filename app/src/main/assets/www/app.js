@@ -105,10 +105,11 @@ const jour = (n) => n >= 10 ? Math.floor(n) + ' j' : fmt(Math.floor(n * 10) / 10
 const sources = (l) => `<div class="src">Sources${l.map((k) => S[k][1] ? `<button data-a="lien" data-v="${esc(S[k][1])}">${esc(S[k][0])}</button>` : `<div>${esc(S[k][0])}</div>`).join('')}</div>`;
 /* Une couleur par famille de gestes */
 const GR = { Secourir: 'g-sec', Eau: 'g-eau', Manger: 'g-man', 'Se protéger': 'g-pro', Maison: 'g-mai', 'S\'organiser': 'g-org', 'S\'orienter': 'g-ori' };
-const carteTuto = (t) => `<button class="tuto ${GR[t.g]}" data-a="tuto" data-v="${t.id}">${D.svg(t.d)}<span>${t.t}${E.appris[t.id]?.ok ? ic('ok') : ''}</span></button>`;
+const vue = (t) => GE.cle(t.id, 'des') || D.svg(t.d);
+const carteTuto = (t) => `<button class="tuto ${GR[t.g]}" data-a="tuto" data-v="${t.id}">${vue(t)}<span>${t.t}${E.appris[t.id]?.ok ? ic('ok') : ''}</span></button>`;
 const faits = {}; // étapes cochées pendant une situation, oubliées à la fermeture
 const bandeau = (sc, t, d = '', ret = 0) => `<header class="ban ${ret ? 'haute' : ''}">${Z.scene(sc)}${ret ? `<button class="rond ret" data-a="retour" aria-label="Retour">${ic('ret')}</button>` : ''}<div><h1>${t}</h1>${d}</div></header>`;
-const ligTuto = (id) => { const t = TUTOS.find((x) => x.id === id); return `<button class="lig" data-a="tuto" data-v="${id}"><span class="vig ${GR[t.g]}">${D.svg(t.d)}</span><span class="tx"><b>${t.t}</b></span>${ic('ch')}</button>`; };
+const ligTuto = (id) => { const t = TUTOS.find((x) => x.id === id); return `<button class="lig" data-a="tuto" data-v="${id}"><span class="vig ${GR[t.g]}">${vue(t)}</span><span class="tx"><b>${t.t}</b></span>${ic('ch')}</button>`; };
 const ligItem = (a) => {
   const s = stock(a.id), b = besoin(a), ok = s >= b, exp = (E.items[a.id]?.lots || []).filter((l) => l.exp && l.q > 0).map((l) => l.exp).sort()[0], j = exp ? jrs(exp) : 999;
   const info = j < 0 ? `<small class="al">Périmé depuis le ${frD(exp)}</small>` : j <= 60 ? `<small class="bi">À consommer avant le ${frD(exp)}</small>` : a.niv === 1 ? '' : `<small>${a.niv === 2 ? 'Utile' : 'Confort'}</small>`;
@@ -157,8 +158,8 @@ const V = {
     <div class="puces">${['Tout', ...new Set(TUTOS.map((t) => t.g))].map((g) => `<button data-a="grp" data-v="${esc(g)}" class="${g === grp ? 'on' : ''}">${esc(g)}</button>`).join('')}</div><div id="lt">${listeTutos()}</div>`,
   tuto(id) {
     const t = TUTOS.find((x) => x.id === id), ok = E.appris[id]?.ok, o = { metronome: ['metro', '', 'Lancer le rythme du massage'], garrot: ['garrot', '', 'Noter l\'heure du garrot'], coupure: ['coupure', '', 'Suivre une coupure'], min5: ['minut', 5, 'Minuteur 5 minutes'], min20: ['minut', 20, 'Minuteur 20 minutes'], min30: ['minut', 30, 'Minuteur 30 minutes'] }[t.outil];
-    return `<header class="planche ${GR[t.g]}">${tete(t.t)}${D.svg(t.d)}</header><div class="cle">${t.k}</div>${o ? `<button class="btn dan" style="background:var(--b)" data-a="va" data-v="${o[0]}" data-p="${o[1]}">${ic('temps')}${o[2]}</button>` : ''}
-    <ol class="et">${t.e.map((x) => `<li><span>${x}</span></li>`).join('')}</ol>${t.w ? `<div class="war">${ic('alerte')}<span>${t.w}</span></div>` : ''}
+    return `<header class="planche ${GR[t.g]}">${tete(t.t)}${vue(t)}</header><div class="cle">${t.k}</div>${o ? `<button class="btn dan" style="background:var(--b)" data-a="va" data-v="${o[0]}" data-p="${o[1]}">${ic('temps')}${o[2]}</button>` : ''}
+    <ol class="et">${t.e.map((x, i) => { const d = GE.cles.includes(id) ? GE.svg(id, i) : ''; return d ? `<li class="ill ${GR[t.g]}">${d}<div><i>${i + 1}</i><span>${x}</span></div></li>` : `<li><span>${x}</span></li>`; }).join('')}</ol>${t.w ? `<div class="war">${ic('alerte')}<span>${t.w}</span></div>` : ''}
     <button class="btn ${ok ? 'sec' : ''}" style="margin-top:14px" data-a="appris" data-v="${id}">${ok ? ic('ok') + 'Appris' : 'Je sais faire'}</button>
     ${t.g === 'Secourir' ? '<p style="margin-top:16px">Une fiche ne remplace pas une formation : Premiers secours citoyen, une journée, avec les pompiers, la Croix-Rouge ou la Protection civile.</p>' : ''}${sources(t.s)}`;
   },

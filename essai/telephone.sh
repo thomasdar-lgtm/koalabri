@@ -6,6 +6,7 @@ photo() { sleep 8; adb exec-out screencap -p > $O/$1.png; }
 adb install -r Koalabri.apk || exit 1
 adb shell pm grant $P android.permission.ACCESS_FINE_LOCATION
 adb shell pm grant $P android.permission.ACCESS_COARSE_LOCATION
+adb shell settings put global hide_error_dialogs 1
 adb logcat -G 16M; adb logcat -c
 adb shell am start -W -n $P/.MainActivity
 sleep 12; photo 1-accueil
