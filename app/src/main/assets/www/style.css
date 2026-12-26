@@ -187,7 +187,7 @@ nav button.on span{background:var(--y);color:var(--n)}
 .bloc.non{background:#3a1220}.bloc.non h2{color:#ff8b93}
 .glisse{display:flex;gap:10px;overflow-x:auto;margin:0 -16px;padding:0 16px 2px;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding:16px}
 .glisse::-webkit-scrollbar{display:none}.glisse .tuto{flex:0 0 168px;scroll-snap-align:start}
-.g-sec{--f:#8e2446;--h:#4b1534}.g-eau{--f:#1766a5;--h:#0d3768}.g-man{--f:#9a5a1f;--h:#56301b}.g-pro{--f:#5a3fa6;--h:#2f2465}.g-mai{--f:#1f7a70;--h:#114445}.g-org{--f:#2b57c0;--h:#17317a}.g-ori{--f:#34427f;--h:#141c49}
+.g-nat{--f:#3f8a4f;--h:#1c4a35}.g-sec{--f:#8e2446;--h:#4b1534}.g-eau{--f:#1766a5;--h:#0d3768}.g-man{--f:#9a5a1f;--h:#56301b}.g-pro{--f:#5a3fa6;--h:#2f2465}.g-mai{--f:#1f7a70;--h:#114445}.g-org{--f:#2b57c0;--h:#17317a}.g-ori{--f:#34427f;--h:#141c49}
 .tuto{background:var(--h)}.tuto .des,.vig,.planche{background:linear-gradient(160deg,var(--f),var(--h))}
 .vig{width:78px;border-radius:12px;overflow:hidden;flex:none}
 .planche{margin:calc(-18px - var(--haut)) -16px 16px;padding:calc(18px + var(--haut)) 16px 16px;border-radius:0 0 30px 30px}
@@ -221,6 +221,11 @@ ol.et li.ill i{font-style:normal;font-weight:900;font-size:18px;background:var(-
 .m-claque{animation:claque 1s ease-in infinite}@keyframes claque{0%,20%{transform:translate(-9px,-17px)}45%,65%{transform:none}100%{transform:translate(-9px,-17px)}}
 .m-tire{animation:tire 1.2s ease-in-out infinite}@keyframes tire{40%{transform:translate(-5px,-4px)}}
 .m-eau{animation:eau .35s linear infinite}@keyframes eau{50%{transform:translateY(3px)}}
+.m-flam{animation:flam .7s ease-in-out infinite alternate;transform-origin:50% 100%}@keyframes flam{to{transform:scale(1.08,.9)}}
+.m-tourne{animation:tourne 2.4s ease-in-out infinite;transform-origin:50% 50%}@keyframes tourne{60%,100%{transform:rotate(-70deg)}}
+.m-lame{animation:lame 1.4s ease-in-out infinite}@keyframes lame{50%{transform:translate(26px,8px)}}
+.m-lift{animation:lift 2.4s ease-in-out infinite}@keyframes lift{50%,70%{transform:translateY(-16px)}}
+.m-flot{animation:flot 1.8s ease-in-out infinite}@keyframes flot{50%{transform:translateY(5px)}}
 .tuto .ge *,.vig .ge *{animation:none!important}
 @media(max-width:340px){.jours b{font-size:72px}.ban h1{font-size:28px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

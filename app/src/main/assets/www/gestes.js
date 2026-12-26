@@ -179,6 +179,8 @@ const GE = (() => {
   const svg=(k,i,cl)=>{const f=S[k]?.[i];return f?cadre(f(),cl):'';};
   /* Étape la plus parlante, pour la vignette */
   const CLE={rcp:3,rcpenf:3,hemo:0,garrot:3,etouffer:2,pls:5,brulure:0};
-  return { svg, cle:(k,cl)=>k in CLE?svg(k,CLE[k],cl):'', cles:Object.keys(S), nb:(k)=>S[k].length };
+  return { svg, cle:(k,cl)=>k in CLE?svg(k,CLE[k],cl):'', get cles(){return Object.keys(S);}, nb:(k)=>S[k].length,
+    ajoute:(s,cle)=>{Object.assign(S,s);Object.assign(CLE,cle);},
+    outils:{K,Y,YO,R,B,G,W,PA,BL,GRI,PO,PV,HA,HV,SG,O2,p,l,r,c,el,t,g,m,chaine,main,bras,profil,face,cou,fl,arc,bulle,bulle2,tel,onde,horloge,sol,barre,coche,paume,jambe,debout,pied,pied2,membre} };
 })();
 if (typeof module !== 'undefined') module.exports = GE;

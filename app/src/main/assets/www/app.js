@@ -104,8 +104,10 @@ const jauge = (n, x, d, c = 'y') => `<div class="jauge"><span>${n}</span><div cl
 const jour = (n) => n >= 10 ? Math.floor(n) + ' j' : fmt(Math.floor(n * 10) / 10) + ' j';
 const sources = (l) => `<div class="src">Sources${l.map((k) => S[k][1] ? `<button data-a="lien" data-v="${esc(S[k][1])}">${esc(S[k][0])}</button>` : `<div>${esc(S[k][0])}</div>`).join('')}</div>`;
 /* Une couleur par famille de gestes */
-const GR = { Secourir: 'g-sec', Eau: 'g-eau', Manger: 'g-man', 'Se protéger': 'g-pro', Maison: 'g-mai', 'S\'organiser': 'g-org', 'S\'orienter': 'g-ori' };
+const GR = { Nature: 'g-nat', Secourir: 'g-sec', Eau: 'g-eau', Manger: 'g-man', 'Se protéger': 'g-pro', Maison: 'g-mai', 'S\'organiser': 'g-org', 'S\'orienter': 'g-ori' };
 const vue = (t) => GE.cle(t.id, 'des') || D.svg(t.d);
+/* Ordre des familles dans les puces */
+const FAM = ['Secourir', 'Eau', 'Manger', 'Nature', 'S\'orienter', 'Se protéger', 'Maison', 'S\'organiser'];
 const carteTuto = (t) => `<button class="tuto ${GR[t.g]}" data-a="tuto" data-v="${t.id}">${vue(t)}<span>${t.t}${E.appris[t.id]?.ok ? ic('ok') : ''}</span></button>`;
 const faits = {}; // étapes cochées pendant une situation, oubliées à la fermeture
 const bandeau = (sc, t, d = '', ret = 0) => `<header class="ban ${ret ? 'haute' : ''}">${Z.scene(sc)}${ret ? `<button class="rond ret" data-a="retour" aria-label="Retour">${ic('ret')}</button>` : ''}<div><h1>${t}</h1>${d}</div></header>`;
@@ -155,7 +157,7 @@ const V = {
     <div class="bloc"><h2>Après</h2><ul class="pt">${c.r.map((x) => `<li>${x}</li>`).join('')}</ul></div><div class="bloc"><h2>S'y préparer</h2><ul class="pt">${c.a.map((x) => `<li>${x}</li>`).join('')}</ul></div>${sources(c.s)}`;
   },
   tutos: () => `${bandeau('tutos', 'Tutos')}<label class="cher">${ic('loupe')}<input id="ch" type="search" placeholder="Eau, brûlure, gaz…" value="${esc(cherche)}" aria-label="Chercher un tuto"></label>
-    <div class="puces">${['Tout', ...new Set(TUTOS.map((t) => t.g))].map((g) => `<button data-a="grp" data-v="${esc(g)}" class="${g === grp ? 'on' : ''}">${esc(g)}</button>`).join('')}</div><div id="lt">${listeTutos()}</div>`,
+    <div class="puces">${['Tout', ...FAM].map((g) => `<button data-a="grp" data-v="${esc(g)}" class="${g === grp ? 'on' : ''}">${esc(g)}</button>`).join('')}</div><div id="lt">${listeTutos()}</div>`,
   tuto(id) {
     const t = TUTOS.find((x) => x.id === id), ok = E.appris[id]?.ok, o = { metronome: ['metro', '', 'Lancer le rythme du massage'], garrot: ['garrot', '', 'Noter l\'heure du garrot'], coupure: ['coupure', '', 'Suivre une coupure'], min5: ['minut', 5, 'Minuteur 5 minutes'], min20: ['minut', 20, 'Minuteur 20 minutes'], min30: ['minut', 30, 'Minuteur 30 minutes'] }[t.outil];
     return `<header class="planche ${GR[t.g]}">${tete(t.t)}${vue(t)}</header><div class="cle">${t.k}</div>${o ? `<button class="btn dan" style="background:var(--b)" data-a="va" data-v="${o[0]}" data-p="${o[1]}">${ic('temps')}${o[2]}</button>` : ''}
