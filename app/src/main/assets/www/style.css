@@ -69,7 +69,7 @@ nav button.on{color:var(--y)}
 .tuiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .tuile{background:var(--c1);border-radius:20px;padding:16px 14px;min-height:118px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;font-weight:700;line-height:1.2}
 .tuile svg{width:34px;height:34px}
-.tuto{background:var(--c1);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;font-weight:700;line-height:1.2}
+.tuto{content-visibility:auto;contain-intrinsic-size:auto 170px;background:var(--c1);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;font-weight:700;line-height:1.2}
 .tuto .des{background:var(--c2)}
 .tuto span{padding:11px 12px 14px;display:flex;gap:6px;justify-content:space-between}
 .tuto span svg{width:18px;height:18px;color:var(--g);stroke-width:3.5}

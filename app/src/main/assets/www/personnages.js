@@ -2,7 +2,7 @@
 /* Étapes avec personnages : rendus 3D (atelier/, corps MakeHuman CC0) + légendes par-dessus. */
 (() => {
   const {K,Y,R,B,G,W,GRI,p,l,r,c,t,g,m,fl,arc,bulle,bulle2,onde,horloge,barre,coche}=GE.outils;
-  const im=(n,o='')=>`<image href="img/${n}.webp" width="320" height="200" ${o}/>`;
+  const im=(n,o='')=>`<image href="img/${GE.fixe?'mini/':''}${n}.webp" width="320" height="200" ${o}/>`;
   /* Mouvement : quelques images enchaînées. cle = l'image montrée quand rien ne bouge */
   const vus=new Set();
   const film=(n,suite,d,cle)=>{if(GE.fixe)return im(n+'_'+cle);const nb=Math.max(...suite)+1,L=suite.length,id='v'+suite.join('');
