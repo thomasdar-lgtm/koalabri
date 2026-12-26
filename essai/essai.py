@@ -30,6 +30,11 @@ with sync_playwright() as p:
         if i in('ballon','soleil'): shot('09-'+i)
         if J(f"GE.cles.includes('{i}')"): assert J(f"document.querySelectorAll('li.ill').length===TUTOS.find(t=>t.id==='{i}').e.length"),i; g.screenshot(path=str(O/f'09-{i}.png')); J("$('#vue').scrollTop=430"); shot('09b-'+i)
         J('retour()')
+    # images des personnages : toutes présentes, et une seule visible à la fois dans un mouvement
+    n=J("(async()=>{const u=new Set;for(const k of GE.cles)for(let i=0;i<GE.nb(k);i++)for(const m of GE.svg(k,i).matchAll(/img\\/[^\"]+/g))u.add(m[0]);const l=await Promise.all([...u].map(s=>new Promise(f=>{const i=new Image;i.onload=()=>f(i.naturalWidth===640);i.onerror=()=>f(false);i.src=s})));return l.every(x=>x)?l.length:-1})()"); assert n>80,n
+    J("va('tuto','rcp')")
+    for _ in range(12): g.wait_for_timeout(53); assert J("[...document.querySelectorAll('li.ill')][3].querySelectorAll('image').length")==4 and J("[...[...document.querySelectorAll('li.ill')][3].querySelectorAll('image')].filter(e=>getComputedStyle(e).opacity==='1').length")==1
+    J('retour()')
     tap('nav [data-v=outils]'); shot('10-outils')
     for v in('nums','plan','metro','bous','pos','minut','coupure','garrot','regl'):
         J(f"va('{v}')"); g.wait_for_timeout(60); assert J("$('#vue').scrollWidth<=360"),v; shot('11-'+v)
