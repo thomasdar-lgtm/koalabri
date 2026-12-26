@@ -24,7 +24,7 @@ with sync_playwright() as p:
         if i in('blackout','guerre'): shot('07-'+i)
         J('retour()')
     tap('nav [data-v=tutos]'); shot('08-tutos')
-    g.fill('#ch','brulure'); assert 'Brûlure' in g.inner_text('#lt'); g.fill('#ch','')
+    g.fill('#ch','brulure'); assert 'Brûlure' in g.text_content('#lt'); g.wait_for_timeout(120); assert g.locator('#lt .tuto',has_text='Brûlure').first.is_visible(); shot('08b-recherche'); g.fill('#ch','')
     for i in J("TUTOS.map(c=>c.id)"):
         J(f"va('tuto','{i}')"); assert J("$('#vue').scrollWidth<=360"),i
         if i in('ballon','soleil'): shot('09-'+i)
