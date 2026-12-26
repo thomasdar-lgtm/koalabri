@@ -202,7 +202,7 @@ ol.et li::before{background:var(--y);color:var(--n);width:32px;height:32px;min-w
 .pouls{background:radial-gradient(circle at 40% 30%,#24397a,#0c1c42);border-color:#24397a}
 .affiche{display:block;width:100%;border-radius:24px;margin-top:20px}
 .feuille .ob{width:64px;height:64px;margin-bottom:10px}
-ol.et li.ill{display:block;padding:0;overflow:hidden;border-radius:22px;margin-bottom:12px}
+ol.et li.ill{content-visibility:auto;contain-intrinsic-size:auto 300px;display:block;padding:0;overflow:hidden;border-radius:22px;margin-bottom:12px}
 ol.et li.ill::before{display:none}
 ol.et li.ill div{display:flex;gap:14px;padding:13px 14px 15px}
 ol.et li.ill i{font-style:normal;font-weight:900;font-size:18px;background:var(--y);color:var(--n);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;flex:none;margin-top:-3px}

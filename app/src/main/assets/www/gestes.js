@@ -30,7 +30,7 @@ const GE = (() => {
   const cadre=(h,k='')=>`<svg class="ge ${k}" viewBox="0 0 320 200" aria-hidden="true">${h}</svg>`;
   const S={}, CLE={};
   const svg=(k,i,cl)=>{const f=S[k]?.[i];return f?cadre(f(),cl):'';};
-  return { svg, cle:(k,cl)=>k in CLE?svg(k,CLE[k],cl):'', get cles(){return Object.keys(S);}, nb:(k)=>S[k].length,
+  return { fixe:false, svg, /* vignette : une seule image, sans mouvement */ cle(k,cl){if(!(k in CLE))return '';this.fixe=true;const h=svg(k,CLE[k],cl);this.fixe=false;return h;}, get cles(){return Object.keys(S);}, nb:(k)=>S[k].length,
     ajoute:(s,cle)=>{Object.assign(S,s);Object.assign(CLE,cle);},
     remplace:(k,o)=>Object.entries(o).forEach(([i,f])=>{S[k][i]=f;}),
     outils:{K,Y,YO,R,B,G,W,GRI,O2,p,l,r,c,el,t,g,m,chaine,fl,arc,bulle,bulle2,onde,horloge,barre,coche} };

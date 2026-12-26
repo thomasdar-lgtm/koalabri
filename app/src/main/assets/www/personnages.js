@@ -5,7 +5,7 @@
   const im=(n,o='')=>`<image href="img/${n}.webp" width="320" height="200" ${o}/>`;
   /* Mouvement : quelques images enchaînées. cle = l'image montrée quand rien ne bouge */
   const vus=new Set();
-  const film=(n,suite,d,cle)=>{const nb=Math.max(...suite)+1,L=suite.length,id='v'+suite.join('');
+  const film=(n,suite,d,cle)=>{if(GE.fixe)return im(n+'_'+cle);const nb=Math.max(...suite)+1,L=suite.length,id='v'+suite.join('');
     if(!vus.has(id)&&typeof document!=='undefined'){vus.add(id);const s=document.createElement('style');s.textContent=Array.from({length:nb},(_,k)=>`@keyframes ${id}i${k}{${suite.map((q,i)=>`${+(i*100/L).toFixed(2)}%{opacity:${q===k?1:0}}`).join('')}100%{opacity:${suite[0]===k?1:0}}}`).join('');document.head.append(s);}
     return Array.from({length:nb},(_,k)=>im(n+'_'+k,`opacity="${k===cle?1:0}" style="animation:${id}i${k} ${d}s step-end infinite"`)).join('');};
   const f0=(n)=>im(n+'_0');
