@@ -105,7 +105,9 @@ const jour = (n) => n >= 10 ? Math.floor(n) + ' j' : fmt(Math.floor(n * 10) / 10
 const sources = (l) => `<div class="src">Sources${l.map((k) => S[k][1] ? `<button data-a="lien" data-v="${esc(S[k][1])}">${esc(S[k][0])}</button>` : `<div>${esc(S[k][0])}</div>`).join('')}</div>`;
 /* Une couleur par famille de gestes */
 const GR = { Nature: 'g-nat', Secourir: 'g-sec', Eau: 'g-eau', Manger: 'g-man', 'Se protéger': 'g-pro', Maison: 'g-mai', 'S\'organiser': 'g-org', 'S\'orienter': 'g-ori' };
-const vue = (t) => GE.cle(t.id, 'des');
+/* Miniatures gardées en mémoire : sans ça, chaque passage sur la liste les redécode et sature l'affichage */
+const minis = new Map();
+const vue = (t) => { const h = GE.cle(t.id, 'des'); for (const [u] of h.matchAll(/img\/mini\/[^"]+/g)) if (!minis.has(u)) { const i = new Image(); i.src = u; minis.set(u, i); } return h; };
 /* Ordre des familles dans les puces */
 const FAM = ['Secourir', 'Eau', 'Manger', 'Nature', 'S\'orienter', 'Se protéger', 'Maison', 'S\'organiser'];
 const carteTuto = (t) => `<button class="tuto ${GR[t.g]}" data-a="tuto" data-v="${t.id}">${vue(t)}<span>${t.t}${E.appris[t.id]?.ok ? ic('ok') : ''}</span></button>`;
