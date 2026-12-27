@@ -53,6 +53,10 @@ jobs:
           disable-animations: false
           script: bash essai/telephone.sh
 
+      - name: Relevé système
+        if: always()
+        run: sudo dmesg | grep -iE "segfault|oom|killed|traps|qemu|emulator|trap" | tail -20 | tee /tmp/essai-dmesg.txt
+
       - name: Essai, second téléphone
         id: essai2
         if: steps.essai1.outcome == 'failure'
@@ -65,6 +69,7 @@ jobs:
           profile: pixel_6
           cores: 4
           ram-size: 4096M
+          emulator-options: -no-window -gpu swangle_indirect -no-snapshot -noaudio -no-boot-anim
           disable-animations: false
           script: bash essai/telephone.sh
 
