@@ -1,12 +1,13 @@
-"""Convertit fin/*.png en webp dans l'appli (tout sauf les essais)."""
-from PIL import Image
+"""Convertit fin2/*.png en webp dans l'appli : 1080 de large (taille réelle à l'écran, sinon c'est flou), légère accentuation.
+usage : publier.py <dossier img> <images clés pour la liste…>"""
+from PIL import Image,ImageFilter
 import glob,os,sys
-W=sys.argv[1] if len(sys.argv)>1 else os.path.join(os.path.dirname(os.path.abspath(__file__)),'../app/src/main/assets/www/img');n=0
-for f in sorted(glob.glob('/home/claude/atelier/fin/*.png')):
-    b=os.path.basename(f)[:-4]
-    if b.startswith(('mdessus','mrelief','mtient','bb0')):continue
-    o=f'{W}/{b}.webp';Image.open(f).save(o,quality=82,alpha_quality=80,method=6);n+=os.path.getsize(o)
+W=sys.argv[1];n=0;os.makedirs(W+'/mini',exist_ok=True)
+def nette(m,l):
+    a=m.getchannel('A');m=m.resize((l,l*5//8),Image.LANCZOS);a=m.getchannel('A');c=m.convert('RGB').filter(ImageFilter.UnsharpMask(1.0,45,2));c.putalpha(a);return c
+for f in sorted(glob.glob('/home/claude/atelier/fin2/*.png')):
+    b=os.path.basename(f)[:-4];o=f'{W}/{b}.webp'
+    if not os.path.exists(o):continue   # image inutilisée
+    m=Image.open(f).convert('RGBA');nette(m,1080).save(o,quality=88,alpha_quality=90,method=5);n+=os.path.getsize(o)
+    if b in sys.argv[2:]:nette(m,480).save(f'{W}/mini/{b}.webp',quality=88,method=5)
 print(round(n/1e6,2),'Mo')
-# miniatures de la liste : l'image clé de chaque tuto, en petit (les grandes surchargeaient l'affichage)
-os.makedirs(W+'/mini',exist_ok=True)
-for b in sys.argv[2:]:Image.open(f'/home/claude/atelier/fin/{b}.png').resize((320,200),Image.LANCZOS).save(f'{W}/mini/{b}.webp',quality=84,method=6)

@@ -114,16 +114,24 @@ class Perso:
             for _ in range(60):
                 nc={x:sum((e.other_vert(x).co for e in x.link_edges if e.is_boundary),V())/max(1,sum(e.is_boundary for e in x.link_edges)) for x in bl}
                 for x in bl:x.co=x.co.lerp(nc[x],.5)
-            if fini:
-                pr_=set(bl);ban={f for x in bl for f in x.link_faces}
-                for _ in range(fini[1]-1):pr_={y for f in ban for y in f.verts};ban|={f for x in pr_ for f in x.link_faces}
-                
-                for f in ban:
-                    if any(ab[ids[x.index]]>.5 for x in f.verts):f.material_index=1
             for _ in range(it):bmesh.ops.smooth_vert(bm,verts=[x for x in bm.verts if x.index not in bord],factor=.5,use_axis_x=1,use_axis_y=1,use_axis_z=1)
             bm.normal_update();dep=[(x,x.normal*(ecart if not callable(ecart) else ecart(x.co))) for x in bm.verts]
             for x,d in dep:x.co+=d
             for _ in range(2):bmesh.ops.smooth_vert(bm,verts=[x for x in bm.verts if x.index not in bord],factor=.4,use_axis_x=1,use_axis_y=1,use_axis_z=1)
+            if fini and manches:
+                # poignets : coupe nette perpendiculaire à l'avant-bras
+                n0=len(bm.verts);bm.verts.ensure_lookup_table()
+                for c in 'lr':
+                    A,B=s.os['lowerarm_'+c][0],s.os['hand_'+c][0];d=(B-A).normalized();dans=lambda x:0<(x-A).dot(d) and ((x-A)-d*(x-A).dot(d)).length<.10*taille
+                    F=[f for f in bm.faces if all(dans(x.co) for x in f.verts)];tb=[(x.co-A).dot(d) for x in bm.verts if x.is_boundary and dans(x.co)]
+                    if not F or not tb:continue
+                    P=A+d*(min(tb)-.030*taille);bmesh.ops.bisect_plane(bm,geom=F+list({e for f in F for e in f.edges})+list({x for f in F for x in f.verts}),plane_co=P,plane_no=d,dist=1e-5)
+                    for f in bm.faces:
+                        m_=f.calc_center_median()
+                        if dans(m_) and (m_-P).dot(d)>0:f.material_index=1
+                bm.verts.index_update();bm.verts.ensure_lookup_table()
+                for x in list(bm.verts)[n0:]:
+                    q=min((e.other_vert(x) for e in x.link_edges if e.other_vert(x).index<n0),key=lambda y:(y.co-x.co).length,default=bm.verts[0]);ids.append(ids[q.index])
             bm.to_mesh(o.data);bm.free()
             if fini:o.data.materials.append(fini[0])
             s.lier(o,ids,lissage,ep);return o
@@ -164,12 +172,13 @@ class Perso:
                     w=max(0,min(1,(yb+.02*t-x.co.y)/(.04*t)));f.add([x.index],1-w,'REPLACE');b.add([x.index],w,'REPLACE')
                 a=o.modifiers.new('os','ARMATURE');a.object=s.arm;s.obs.append(o)
     def lier(s,o,ids,lissage,ep):
-        o.parent=s.arm;ix={i:k for k,i in enumerate(ids)}
+        o.parent=s.arm;ix={}
+        for k,i in enumerate(ids):ix.setdefault(i,[]).append(k)
         for n,l in POIDS.items():
             g=None
             for i,w in l:
                 if i in ix and w>.001:
-                    g=g or o.vertex_groups.new(name=n);g.add([ix[i]],w,'REPLACE')
+                    g=g or o.vertex_groups.new(name=n);g.add(ix[i],w,'REPLACE')
         a=o.modifiers.new('os','ARMATURE');a.object=s.arm;a.use_deform_preserve_volume=True
         if lissage:
             c=o.modifiers.new('plis','CORRECTIVE_SMOOTH');c.iterations=lissage*4;c.factor=.5;c.smooth_type='LENGTH_WEIGHTED'
@@ -301,7 +310,7 @@ def boite(nom,dim,pos,m,rot=(0,0,0),bis=.01):
     if bis:b=o.modifiers.new('b','BEVEL');b.width=bis;b.segments=4;me.shade_smooth()
     return o
 def scene(cam,vise,ortho=0,focale=50,w=640,h=400,ech=40,sol=0,nuit=0,soir=0):
-    sc=bpy.context.scene;sc.render.engine='CYCLES';sc.cycles.samples=ech;sc.cycles.use_denoising=True;sc.cycles.max_bounces=5;sc.render.resolution_x=w;sc.render.resolution_y=h;sc.render.film_transparent=True;sc.render.image_settings.file_format='PNG';sc.render.image_settings.color_mode='RGBA'
+    sc=bpy.context.scene;sc.render.engine='CYCLES';sc.cycles.samples=ech;sc.cycles.use_denoising=True;sc.cycles.max_bounces=5;sc.cycles.filter_width=1.0;sc.cycles.denoising_prefilter='ACCURATE';sc.cycles.denoising_input_passes='RGB_ALBEDO_NORMAL';sc.render.use_persistent_data=True;sc.render.resolution_x=w;sc.render.resolution_y=h;sc.render.film_transparent=True;sc.render.image_settings.file_format='PNG';sc.render.image_settings.color_mode='RGBA'
     sc.view_settings.view_transform='Standard';sc.view_settings.look='None';sc.render.threads_mode='AUTO'
     w_=bpy.data.worlds.new('w');sc.world=w_;w_.use_nodes=True;w_.node_tree.nodes['Background'].inputs[0].default_value=(.55,.68,1,1);w_.node_tree.nodes['Background'].inputs[1].default_value=.55 if not nuit else .40
     c=bpy.data.cameras.new('c');co=bpy.data.objects.new('c',c);bpy.context.collection.objects.link(co);co.location=cam;co.rotation_euler=(V(vise)-V(cam)).to_track_quat('-Z','Y').to_euler();c.lens=focale;sc.camera=co
@@ -309,7 +318,7 @@ def scene(cam,vise,ortho=0,focale=50,w=640,h=400,ech=40,sol=0,nuit=0,soir=0):
     vv=V(vise);dv=(V(cam)-vv);dv.z=0;dv=dv.normalized() if dv.length>.01 else V((0,-1,0));cote=V((-dv.y,dv.x,0))
     def zone(p,e,t,cc):
         l=bpy.data.lights.new('l','AREA');l.energy=e*(.42 if nuit else 1);l.size=t;l.color=cc;o=bpy.data.objects.new('l',l);bpy.context.collection.objects.link(o);o.location=p;o.rotation_euler=(vv-V(p)).to_track_quat('-Z','Y').to_euler()
-    zone(vv+dv*2.2-cote*1.8+V((0,0,2.6)),130,1.6,(1,.95,.86) if not(nuit or soir) else((.6,.75,1) if nuit else(1,.72,.45)));zone(vv+dv*2+cote*2.6+V((0,0,.8)),28,2.5,(.7,.82,1));zone(vv-dv*2.4+cote*1.4+V((0,0,2.2)),150,1.,(.45,.7,1))
+    zone(vv+dv*2.2-cote*1.8+V((0,0,2.6)),130,.7,(1,.95,.86) if not(nuit or soir) else((.6,.75,1) if nuit else(1,.72,.45)));zone(vv+dv*2+cote*2.6+V((0,0,.8)),28,2.5,(.7,.82,1));zone(vv-dv*2.4+cote*1.4+V((0,0,2.2)),150,1.,(.45,.7,1))
     if sol is not None and sol!='nature':
         bpy.ops.mesh.primitive_plane_add(size=14,location=(0,0,sol));o=bpy.context.object;o.is_shadow_catcher=True
 def rendu(f):
@@ -376,6 +385,7 @@ def essai(noms,S,w=480,h=300,ech=8,dossier='/home/claude/atelier/out/'):
                 fj=dossier+'pts.json';J=json.load(open(fj)) if os.path.exists(fj) else {}
                 J[n]={k:[round(q.x*320),round((1-q.y)*200)] for k,q in((k,wc(bpy.context.scene,bpy.context.scene.camera,V(x))) for k,x in r['pts'].items())};json.dump(J,open(fj,'w'));print(n,J[n])
         print(n,len(im),round(time.time()-t,1),flush=True)
+        open(f'{dossier}{n}_fait','w').close()
 
 def debout(p,x=0,y=0,cap=0,pench=0,ecart=.09,avance=.0,flech=.03):
     """Debout, les pieds au sol. avance : décale les pieds l'un devant l'autre."""

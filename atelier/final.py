@@ -9,8 +9,9 @@ from corps import essai
 for d in L:
     for n in [n for n in d if T.get(n) is d[n]]:del d[n]
     assert not set(d)&set(T),set(d)&set(T);T.update(d)
-D='/home/claude/atelier/fin/';os.makedirs(D,exist_ok=True)
+D='/home/claude/atelier/fin2/';os.makedirs(D,exist_ok=True)
 a=sys.argv[1:]
-q=[n for d in L for n in d if not os.path.exists(D+n+'_0.png')] if a==['neuf'] else a
-essai(q,T,640,400,28,D)
+HORS=('mdessus','mrelief','mtient','bb0')
+q=[n for n in T if n not in HORS and not os.path.exists(D+n+'_fait')] if a==['neuf'] else a
+essai(q,T,1200,750,16,D)
 print('FINI',len(q),flush=True)

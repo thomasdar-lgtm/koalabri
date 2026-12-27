@@ -31,8 +31,8 @@ with sync_playwright() as p:
         if J(f"GE.cles.includes('{i}')"): assert J(f"document.querySelectorAll('li.ill').length===TUTOS.find(t=>t.id==='{i}').e.length"),i; g.screenshot(path=str(O/f'09-{i}.png')); J("$('#vue').scrollTop=430"); shot('09b-'+i)
         J('retour()')
     # images des personnages : toutes présentes, et une seule visible à la fois dans un mouvement
-    n=J("(async()=>{const u=new Set;for(const k of GE.cles)for(let i=0;i<GE.nb(k);i++)for(const m of GE.svg(k,i).matchAll(/img\\/[^\"]+/g))u.add(m[0]);const l=await Promise.all([...u].map(s=>new Promise(f=>{const i=new Image;i.onload=()=>f(i.naturalWidth===640);i.onerror=()=>f(false);i.src=s})));return l.every(x=>x)?l.length:-1})()"); assert n>80,n
-    n=J("(async()=>{const l=await Promise.all(GE.cles.flatMap(k=>[...GE.cle(k,'').matchAll(/img\\/mini[^\"]+/g)]).map(m=>new Promise(f=>{const i=new Image;i.onload=()=>f(i.naturalWidth===320);i.onerror=()=>f(false);i.src=m[0]})));return l.every(x=>x)?l.length:-1})()"); assert n>8,n
+    n=J("(async()=>{const u=new Set;for(const k of GE.cles)for(let i=0;i<GE.nb(k);i++)for(const m of GE.svg(k,i).matchAll(/img\\/[^\"]+/g))u.add(m[0]);const l=await Promise.all([...u].map(s=>new Promise(f=>{const i=new Image;i.onload=()=>f(i.naturalWidth===1080);i.onerror=()=>f(false);i.src=s})));return l.every(x=>x)?l.length:-1})()"); assert n>80,n
+    n=J("(async()=>{const l=await Promise.all(GE.cles.flatMap(k=>[...GE.cle(k,'').matchAll(/img\\/mini[^\"]+/g)]).map(m=>new Promise(f=>{const i=new Image;i.onload=()=>f(i.naturalWidth===480);i.onerror=()=>f(false);i.src=m[0]})));return l.every(x=>x)?l.length:-1})()"); assert n>8,n
     # chaque étape de chaque tuto a son image
     x=J("TUTOS.filter(t=>!GE.cles.includes(t.id)||GE.nb(t.id)!==t.e.length||t.e.some((_,i)=>!GE.svg(t.id,i)||/undefined|NaN/.test(GE.svg(t.id,i)))).map(t=>t.id)"); assert x==[],x
     J("va('tuto','rcp')")
