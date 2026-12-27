@@ -56,6 +56,12 @@ class Perso:
         if yeux<=0:
             for c in('left','right'):cible(v,f'expression/units/caucasian/eye-{c}-closure',1.)
         if bouche=='sourire':cible(v,'expression/units/caucasian/mouth-corner-puller',.7)
+        if yeux==.5:
+            for c in('left','right'):cible(v,f'expression/units/caucasian/eye-{c}-closure',.55)
+        if bouche=='demi':
+            q=v.copy();cible(q,'expression/units/caucasian/mouth-corner-puller',1.1);v+=(q-v)*np.clip(.5+v[:,0]/.02,0,1)[:,None]
+            q=v.copy();cible(q,'expression/units/caucasian/mouth-depression',.9);v+=(q-v)*np.clip(.5-v[:,0]/.02,0,1)[:,None]
+            q=v.copy();cible(q,'expression/units/caucasian/eye-right-closure',.45);v[:]=q
         if bouche=='ouverte':cible(v,'expression/units/caucasian/mouth-open',.9)
         if bouche=='souffle':cible(v,'expression/units/caucasian/mouth-pursing',1.)
         if sourcils<0:

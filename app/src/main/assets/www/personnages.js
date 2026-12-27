@@ -109,4 +109,5 @@
     0:()=>soir()+c(224,34,16,Y,K,0)+f0('heu0')+l('M176 46L204 38',W,3,'stroke-dasharray="3 7"'),
     1:()=>horiz()+c(232,58,17,Y,K,0)+main('mplate',-160,-54,1.7)+l('M262 78H276V158H262',W,3)+[88,108,128,148].map((y)=>t(298,y+4,'15 min',12)).join(''),
     2:()=>horiz()+c(222,44,17,Y,K,0)+main('mplate',-14,39,.95)+main('mplate',-14,-6,.95)+t(272,100,'1 h',22,Y)+t(272,148,'1 h',22,Y)});
+  Object.assign(GE.outils,{im,film,f0,jour,soir,nuit,vent,secours,main});
 })();
