@@ -53,4 +53,21 @@ with sync_playwright() as p:
     g.set_viewport_size({'width':320,'height':640})
     for v in('abri','kit','crises','tutos','outils','regl','metro'):
         J(f"pile=[['abri'],['{v}']];rendre()"); assert J("$('#vue').scrollWidth<=320"),('320',v)
+    # lecture à voix haute, avec un faux téléphone
+    g=b.new_page(viewport={'width':360,'height':780},device_scale_factor=2); g.on('pageerror',lambda e:err.append(str(e))); J=g.evaluate; tap=lambda s:g.click(s)
+    g.add_init_script("window.dits=[];window.tus=0;window.eveils=[];window.Pont=new Proxy({dire:(t,i)=>{dits.push([t,i]);voixDebut(i)},taire:()=>{tus++},muet:()=>false,eveil:b=>eveils.push(b),lire:()=>'',version:()=>'x',marge:()=>32},{get:(o,k)=>o[k]||(()=>'')})")
+    g.goto(U); g.wait_for_timeout(300); J("va('tuto','rcp')"); N=J("TUTOS.find(t=>t.id==='rcp').e.length"); fin=lambda:J("voixFinie(dits.at(-1)[1])")
+    shot('12-ecoute'); tap('.ecoute'); assert J("dits.length")==1 and J("eveils.at(-1)") is True
+    fin(); g.wait_for_timeout(1700); assert J("dits.at(-1)[0]").startswith('Étape 1.'); g.wait_for_timeout(500); shot('12-lecture')
+    tap('#lect [data-v="1"]'); tap('#lect [data-v="1"]'); assert J("dits.at(-1)[0]").startswith('Étape 3.'); g.wait_for_timeout(900)
+    assert J("(()=>{const r=$('.lu').getBoundingClientRect(),v=$('#vue').getBoundingClientRect();return r.top>=v.top-1&&r.bottom<=v.bottom+1})()"),'étape lue hors de l’écran'
+    J("voixFinie(dits[0][1])"); g.wait_for_timeout(1700); assert J("dits.at(-1)[0]").startswith('Étape 3.')  # une vieille fin ne fait pas avancer
+    tap('.jeu'); assert J("lec.joue") is False; fin(); g.wait_for_timeout(1700); assert J("dits.length")==4
+    tap('.jeu'); assert J("dits.length")==5 and J("dits.at(-1)[0]").startswith('Étape 3.')
+    J("A.appris('rcp')"); assert J("lec&&lec.joue") and J("$$=document.querySelectorAll('.lu').length")==1
+    J("lec.i=lec.l.length-2;A.lecv(1)"); fin(); g.wait_for_timeout(1700); assert J("lec") is None and J("eveils.at(-1)") is False and J("getComputedStyle($('#lect')).display")=='none'
+    tap('.ecoute'); J("retour()"); assert J("lec") is None
+    J("va('tuto','poison')"); tap('.ecoute'); J("voixPause()"); assert J("lec.joue") is False; J("A.lecp()"); J("voixErreur(lec.dit,'absente')"); assert 'voix française' in g.text_content('#voile'); shot('12-absente'); J("ferme();retour()")
+    J("va('crise','feu')"); tap('.ecoute'); J("A.lecv(1)"); g.wait_for_timeout(700); shot('12-situation'); J("retour()"); assert J("lec") is None
+    x=J("[...TUTOS.map(t=>['tuto',t.id]),...CRISES.map(c=>['crise',c.id])].flatMap(([e,i])=>{va(e,i);const l=morceaux(e,i),r=l.filter(m=>!m.e()||!oral(m.t)||/undefined|[<>«»()]|\\d (cm|cl|kg|g|m|L|min)(?![a-zà-ÿ])/.test(oral(m.t))).map(m=>i+' : '+oral(m.t));retour();return r})"); assert x==[],x
     assert not err,err; print('OK, aucune erreur'); b.close()

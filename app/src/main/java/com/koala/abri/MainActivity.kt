@@ -79,6 +79,7 @@ class MainActivity : ComponentActivity() {
             WindowInsetsCompat.CONSUMED
         }
         setContentView(fond)
+        volumeControlStream = android.media.AudioManager.STREAM_MUSIC
 
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
@@ -98,6 +99,9 @@ class MainActivity : ComponentActivity() {
     override fun onPause() {
         super.onPause()
         pont.boussole(false)
+        // Écran éteint ou autre appli (un appel au 15, par exemple) : la lecture se met en pause
+        pont.taire()
+        js("voixPause")
     }
 
     override fun onDestroy() {

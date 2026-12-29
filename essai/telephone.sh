@@ -19,7 +19,20 @@ adb shell input keyevent BACK; photo 6-retour
 adb shell am force-stop $P; adb shell am start -W -n $P/.MainActivity; photo 7-relance
 # Tutos, puis la deuxième fiche (massage cardiaque), animations actives
 adb shell input tap $((L * 70 / 100)) $Y; sleep 3; adb shell input tap $((L * 73 / 100)) $((H * 54 / 100)); sleep 4
-adb exec-out screencap -p > $O/7a-massage.png; adb shell input swipe $((L / 2)) $((H * 80 / 100)) $((L / 2)) $((H * 25 / 100)) 400; sleep 20
+adb exec-out screencap -p > $O/7a-massage.png
+# Lecture à voix haute : sans voix française (message attendu), puis avec une voix libre, sur la branche d'essai seulement
+E=$((H * 64 / 100)); adb shell input tap $((L / 2)) $E; sleep 6; adb exec-out screencap -p > $O/7c-voix-absente.png
+if adb logcat -d -s Koalabri | grep -q "francais=false"; then adb shell input keyevent BACK; sleep 1; else adb shell input tap $((L / 2)) $E; sleep 1; fi
+if [ "$GITHUB_REF_NAME" = essai ]; then
+  C=$(curl -sL https://f-droid.org/api/v1/packages/com.reecedunn.espeak | grep -oE '"suggestedVersionCode":[0-9]+' | grep -oE '[0-9]+')
+  curl -sfL -o /tmp/espeak.apk "https://f-droid.org/repo/com.reecedunn.espeak_$C.apk" && adb install /tmp/espeak.apk && adb shell settings put secure tts_default_synth com.reecedunn.espeak
+  adb shell am start -W com.reecedunn.espeak/.eSpeakActivity; sleep 15; adb shell input keyevent HOME; sleep 2; adb shell am start -W -n $P/.MainActivity; sleep 3
+  adb shell input tap $((L / 2)) $((H * 555 / 1000)); sleep 25; adb exec-out screencap -p > $O/7d-voix.png
+  adb shell input keyevent HOME; sleep 3; adb shell am start -W -n $P/.MainActivity; sleep 3; adb exec-out screencap -p > $O/7e-voix-pause.png
+  adb shell input tap $((L * 70 / 100)) $Y; sleep 3; adb shell input tap $((L * 73 / 100)) $((H * 54 / 100)); sleep 4
+fi
+adb logcat -d -s Koalabri > $O/voix.txt
+adb shell input swipe $((L / 2)) $((H * 80 / 100)) $((L / 2)) $((H * 25 / 100)) 400; sleep 20
 adb exec-out screencap -p > $O/7b-massage.png
 # Endurance : 25 tours des onglets, l'appli ne doit jamais changer de processus
 A=$(adb shell pidof $P)

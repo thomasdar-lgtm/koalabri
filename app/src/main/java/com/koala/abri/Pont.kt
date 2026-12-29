@@ -63,6 +63,13 @@ class Pont(private val a: MainActivity) : SensorEventListener {
     @JavascriptInterface fun importer() = a.choisirFichier()
     @JavascriptInterface fun notifs() = a.demanderNotifs()
 
+    // ---------- Lecture à voix haute ----------
+    private val voix = Voix(a)
+    @JavascriptInterface fun dire(texte: String, id: Int) = voix.dire(texte, id)
+    @JavascriptInterface fun taire() = voix.taire()
+    @JavascriptInterface fun muet(): Boolean = voix.muet()
+    @JavascriptInterface fun voixInstaller() = voix.installer()
+
     // ---------- Écran, vibreur ----------
     @JavascriptInterface fun eveil(oui: Boolean) = a.runOnUiThread {
         if (oui) a.window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) else a.window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
@@ -156,6 +163,7 @@ class Pont(private val a: MainActivity) : SensorEventListener {
     @JavascriptInterface fun installerMaj() = Maj.installer(a)
 
     fun fermer() {
+        voix.liberer()
         capteurs.unregisterListener(this)
         annule?.cancel()
         main.removeCallbacksAndMessages(null)

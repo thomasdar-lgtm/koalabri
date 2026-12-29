@@ -229,3 +229,10 @@ ol.et li.ill i{font-style:normal;font-weight:900;font-size:18px;background:var(-
 .tuto .ge *,.vig .ge *{animation:none!important}
 @media(max-width:340px){.jours b{font-size:72px}.ban h1{font-size:28px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* Lecture à voix haute */
+.ecoute{margin-top:10px}.ecoute svg{color:var(--y)}
+#lect{display:none}#lect.on{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--c2);border-top:1px solid var(--li)}
+#lect button{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--c1)}#lect button:disabled{opacity:.35}
+#lect .jeu{width:56px;height:56px;background:var(--y);color:var(--n)}
+#lect span{flex:1;min-width:0;font-weight:900;line-height:1.2;padding-left:4px}#lect small{display:block;font-size:13px;font-weight:700;color:var(--m)}
+#vue .lu{box-shadow:0 0 0 3px var(--y)}

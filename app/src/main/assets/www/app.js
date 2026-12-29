@@ -6,6 +6,7 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 const IC = {
   abri:'M3 11L12 4l9 7M5 10v10h14V10M10 20v-6h4v6', kit:'M8 7V5a4 4 0 0 1 8 0v2M5 11a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v9H5zM9 20v-6h6v6M9 11h6', alerte:'M12 3L2 20h20zM12 10v4M12 17v.01',
   livre:'M4 5a2 2 0 0 1 2-2h14v18H6a2 2 0 0 1-2-2zM4 19a2 2 0 0 1 2-2h14', outil:'M14.5 6.5a4 4 0 0 0-5.3 5L3 17.700l3.300 3.300 6.200-6.200a4 4 0 0 0 5-5.300l-2.700 2.700-2.500-.500-.500-2.500z',
+  son:'M4 9v6h4l5 4V5L8 9zM16 9a4.500 4.500 0 0 1 0 6M18.500 6.500a8 8 0 0 1 0 11', lire:'M8 5l11 7-11 7z', pause:'M8 5v14M16 5v14', stop:'M7 7h10v10H7z',
   ok:'M5 13l4 4L19 7', plus:'M12 5v14M5 12h14', moins:'M5 12h14', x:'M6 6l12 12M18 6L6 18', ret:'M15 5l-7 7 7 7', ch:'M9 5l7 7-7 7', loupe:'M10.500 17a6.500 6.500 0 1 0 0-13 6.500 6.500 0 0 0 0 13zM15.500 15.500L21 21',
   lampe:'M8 3h8v4l-2 3v11h-4V10L8 7zM8 7h8M12 13v2', sos:'M6 20h12M8 20v-6a4 4 0 0 1 8 0v6M12 3v3M4.500 6l2 2M19.500 6l-2 2', tel:'M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z', lieu:'M12 21c5-5.500 7-8.500 7-11a7 7 0 0 0-14 0c0 2.500 2 5.500 7 11zM12 12.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z',
   part:'M12 15V3M8 7l4-4 4 4M5 12v8h14v-8', boussole:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM15.500 8.500l-2 5-5 2 2-5z', coeur:'M12 20C5 15 3 12 3 8.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 9 1.500C21 12 19 15 12 20z', temps:'M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 9v4l2.500 2M9 2h6', plan:'M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14', regl:'M4 7h10M18 7h2M4 17h2M10 17h10M16 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM8 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',
@@ -153,7 +154,7 @@ const V = {
     <div class="tuiles" style="margin-top:12px">${CRISES.map((c) => `<button class="tuile" data-a="crise" data-v="${c.id}">${Z.scene(c.id)}<span>${c.t}</span></button>`).join('')}</div>`,
   crise(id) {
     const c = CRISES.find((x) => x.id === id), f = faits[id] ||= new Set();
-    return `${bandeau(id, c.t, '', 1)}<div class="cle ${c.c}">${c.top}</div><h2>Tout de suite</h2><div class="etapes">${c.p.map((x, i) => `<button class="${f.has(i) ? 'fait' : ''}" data-a="etape" data-v="${id}" data-p="${i}" aria-pressed="${f.has(i)}"><i>${f.has(i) ? ic('ok') : i + 1}</i><span>${x}</span></button>`).join('')}</div>
+    return `${bandeau(id, c.t, '', 1)}<div class="cle ${c.c}">${c.top}</div>${boutonVoix('crise', id)}<h2>Tout de suite</h2><div class="etapes">${c.p.map((x, i) => `<button class="${f.has(i) ? 'fait' : ''}" data-a="etape" data-v="${id}" data-p="${i}" aria-pressed="${f.has(i)}"><i>${f.has(i) ? ic('ok') : i + 1}</i><span>${x}</span></button>`).join('')}</div>
     <div class="bloc non"><h2>À ne pas faire</h2><ul class="pt non">${c.no.map((x) => `<li>${x}</li>`).join('')}</ul></div>
     <h2>Les gestes utiles</h2><div class="glisse">${c.tu.map((k) => carteTuto(TUTOS.find((t) => t.id === k))).join('')}</div>
     <div class="bloc"><h2>Après</h2><ul class="pt">${c.r.map((x) => `<li>${x}</li>`).join('')}</ul></div><div class="bloc"><h2>S'y préparer</h2><ul class="pt">${c.a.map((x) => `<li>${x}</li>`).join('')}</ul></div>${sources(c.s)}`;
@@ -162,7 +163,7 @@ const V = {
     <div class="puces">${['Tout', ...FAM].map((g) => `<button data-a="grp" data-v="${esc(g)}" class="${g === grp ? 'on' : ''}">${esc(g)}</button>`).join('')}</div><div id="lt">${listeTutos()}</div>`,
   tuto(id) {
     const t = TUTOS.find((x) => x.id === id), ok = E.appris[id]?.ok, o = { metronome: ['metro', '', 'Lancer le rythme du massage'], garrot: ['garrot', '', 'Noter l\'heure du garrot'], coupure: ['coupure', '', 'Suivre une coupure'], min5: ['minut', 5, 'Minuteur 5 minutes'], min20: ['minut', 20, 'Minuteur 20 minutes'], min30: ['minut', 30, 'Minuteur 30 minutes'] }[t.outil];
-    return `<header class="planche ${GR[t.g]}">${tete(t.t)}${vue(t).replaceAll('img/mini/', 'img/')}</header><div class="cle">${t.k}</div>${o ? `<button class="btn dan" style="background:var(--b)" data-a="va" data-v="${o[0]}" data-p="${o[1]}">${ic('temps')}${o[2]}</button>` : ''}
+    return `<header class="planche ${GR[t.g]}">${tete(t.t)}${vue(t).replaceAll('img/mini/', 'img/')}</header><div class="cle">${t.k}</div>${o ? `<button class="btn dan" style="background:var(--b)" data-a="va" data-v="${o[0]}" data-p="${o[1]}">${ic('temps')}${o[2]}</button>` : ''}${boutonVoix('tuto', id)}
     <ol class="et">${t.e.map((x, i) => { const d = GE.cles.includes(id) ? GE.svg(id, i) : ''; return d ? `<li class="ill ${GR[t.g]}">${d}<div><i>${i + 1}</i><span>${x}</span></div></li>` : `<li><span>${x}</span></li>`; }).join('')}</ol>${t.w ? `<div class="war">${ic('alerte')}<span>${t.w}</span></div>` : ''}
     <button class="btn ${ok ? 'sec' : ''}" style="margin-top:14px" data-a="appris" data-v="${id}">${ok ? ic('ok') + 'Appris' : 'Je sais faire'}</button>
     ${t.g === 'Secourir' ? '<p style="margin-top:16px">Une fiche ne remplace pas une formation : Premiers secours citoyen, une journée, avec les pompiers, la Croix-Rouge ou la Protection civile.</p>' : ''}${sources(t.s)}`;
