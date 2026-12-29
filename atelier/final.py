@@ -5,6 +5,7 @@ import m1;L=[dict(m1.S)]
 import m2;L.append(dict(m2.S))
 import m3;L.append(dict(m3.S))
 import m4;L.append(dict(m4.S))
+import m5;L.append(dict(m5.S))
 from corps import essai
 for d in L:
     for n in [n for n in d if T.get(n) is d[n]]:del d[n]
