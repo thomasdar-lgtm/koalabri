@@ -1,0 +1,2 @@
+--------- beginning of main
+12-29 09:39:22.053  2807  2807 I Koalabri: voix : moteur=false francais=false null

@@ -1,0 +1,4 @@
+tour 1 :            TOTAL PSS:    72442            TOTAL RSS:   236176      TOTAL SWAP (KB):        0
+tour 9 :            TOTAL PSS:    73600            TOTAL RSS:   237500      TOTAL SWAP (KB):        0
+tour 17 :            TOTAL PSS:    73530            TOTAL RSS:   237352      TOTAL SWAP (KB):        0
+tour 25 :            TOTAL PSS:    74062            TOTAL RSS:   237892      TOTAL SWAP (KB):        0
